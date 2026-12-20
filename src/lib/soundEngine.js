@@ -59,6 +59,7 @@ class SoundEngine {
   }
 
   playHover() {
+    if (!this.ctx || this.ctx.state !== 'running') return
     const now = performance.now()
     if (now - this.lastHoverAt < 55) return
     this.lastHoverAt = now
