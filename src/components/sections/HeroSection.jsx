@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Download, FileText } from 'lucide-react'
 import { PROFILE } from '../../data/profile.js'
+import resumePdf from '../../data/Nouriensha_Nasar_Resume.pdf'
 import { MOTION_EASE } from '../../lib/motionTokens.js'
 import { useVisualQuality } from '../../context/VisualQualityContext.jsx'
 import { useSound } from '../../context/SoundContext.jsx'
@@ -49,7 +50,7 @@ export function HeroSection() {
 
           <motion.div {...enter(0.28)} className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="/Nouriensha_Nasar_Resume.pdf"
+              href={resumePdf}
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => sfx.hover()}
@@ -61,7 +62,7 @@ export function HeroSection() {
             </a>
 
             <a
-              href="/Nouriensha_Nasar_Resume.pdf"
+              href={resumePdf}
               download="Nouriensha_Nasar_Resume.pdf"
               aria-label="Download Resume PDF"
               title="Download Resume PDF"
