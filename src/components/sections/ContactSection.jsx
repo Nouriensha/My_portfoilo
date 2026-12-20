@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { Check, Clock, Copy, Mail, Phone } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../icons/BrandIcons.jsx'
-import { PROFILE } from '../../data/profile.js'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
 import { ContactForm } from './ContactForm.jsx'
+import { usePortfolioData } from '../../context/PortfolioDataContext.jsx'
 import { useSound } from '../../context/SoundContext.jsx'
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false)
+  const { profile } = usePortfolioData()
   const { sfx } = useSound()
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email)
+      await navigator.clipboard.writeText(profile.email)
       sfx.success()
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2400)
@@ -46,16 +47,16 @@ export function ContactSection() {
 
           <p className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-[#8b8680]">
             <Clock className="h-3.5 w-3.5 text-[#fbbf24]" aria-hidden="true" />
-            <span>{PROFILE.location} · {PROFILE.responseTime}</span>
+            <span>{profile.location} · {profile.responseTime}</span>
           </p>
 
           <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
             <a
-              href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+              href={`tel:${profile.phone.replace(/\s+/g, '')}`}
               className="flex min-h-[46px] w-full items-center gap-2.5 rounded-2xl border border-[rgba(168,162,158,0.4)] bg-[#0e0e11]/85 px-4 font-mono text-xs text-[#d6d3ce] transition-colors hover:border-[#fbbf24] hover:text-[#faf8f5] sm:text-[13px]"
             >
               <Phone className="h-4 w-4 shrink-0 text-[#fbbf24]" aria-hidden="true" />
-              <span>{PROFILE.phone}</span>
+              <span>{profile.phone}</span>
             </a>
             <button
               type="button"
@@ -65,7 +66,7 @@ export function ContactSection() {
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#fbbf24]" aria-hidden="true" />
                 <span className="truncate font-mono text-xs sm:text-[13px]">
-                  {PROFILE.email}
+                  {profile.email}
                 </span>
               </span>
               <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-medium text-[#cbd5e1]">
@@ -83,11 +84,11 @@ export function ContactSection() {
               </span>
             </button>
             <span className="sr-only" aria-live="polite">
-              {copied ? `Copied ${PROFILE.email} to clipboard` : ''}
+              {copied ? `Copied ${profile.email} to clipboard` : ''}
             </span>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
-              {PROFILE.socials
+              {profile.socials
                 .filter((s) => s.icon !== 'mail')
                 .map((social) => {
                   const Icon = social.icon === 'github' ? GithubIcon : LinkedinIcon

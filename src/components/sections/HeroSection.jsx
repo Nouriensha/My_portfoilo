@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion'
 import { Download, FileText } from 'lucide-react'
-import { PROFILE } from '../../data/profile.js'
-import resumePdf from '../../data/Nouriensha_Nasar_Resume.pdf'
 import { MOTION_EASE } from '../../lib/motionTokens.js'
 import { useVisualQuality } from '../../context/VisualQualityContext.jsx'
+import { usePortfolioData } from '../../context/PortfolioDataContext.jsx'
 import { useSound } from '../../context/SoundContext.jsx'
 
 export function HeroSection() {
   const { prefersReducedMotion } = useVisualQuality()
+  const { profile, resumeUrl, resumeFileName } = usePortfolioData()
   const { sfx } = useSound()
 
   const enter = (delay = 0) =>
@@ -31,26 +31,26 @@ export function HeroSection() {
             {...enter(0.06)}
             className="font-display text-[clamp(2.3rem,4.5vw,3.65rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#faf8f5]"
           >
-            Hi I'm {PROFILE.name.split(' ')[0]}
+            Hi I&apos;m {profile.name.split(' ')[0]}
           </motion.h1>
 
           <motion.p
             {...enter(0.14)}
             className="mt-2.5 text-[clamp(0.95rem,1.2vw,1.08rem)] font-normal text-[#d6d3ce]"
           >
-            {PROFILE.roleTitle}
+            {profile.roleTitle}
           </motion.p>
 
           <motion.p
             {...enter(0.2)}
             className="mt-1.5 max-w-[44ch] text-xs leading-relaxed text-[#8b8680]"
           >
-            {PROFILE.subheadline}
+            {profile.subheadline}
           </motion.p>
 
           <motion.div {...enter(0.28)} className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href={resumePdf}
+              href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => sfx.hover()}
@@ -62,8 +62,8 @@ export function HeroSection() {
             </a>
 
             <a
-              href={resumePdf}
-              download="Nouriensha_Nasar_Resume.pdf"
+              href={resumeUrl}
+              download={resumeFileName}
               aria-label="Download Resume PDF"
               title="Download Resume PDF"
               onMouseEnter={() => sfx.hover()}

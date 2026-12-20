@@ -1,4 +1,5 @@
-import { Sparkles } from 'lucide-react'
+import { Lock, Sparkles } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { BRAND, NAV_ITEMS } from '../../data/navigation.js'
 import { useVisualQuality } from '../../context/VisualQualityContext.jsx'
 
@@ -27,12 +28,21 @@ export function Footer() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
-              href={item.href}
+              href={`/${item.href}`}
               className="text-xs font-medium text-[#94a3b8] transition-colors hover:text-[#f8fafc]"
             >
               {item.label}
             </a>
           ))}
+          <Link
+            to="/admin"
+            aria-label="Owner Admin Portal"
+            title="Admin Studio"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#64748b] transition-colors hover:text-[#fbbf24]"
+          >
+            <Lock className="h-3 w-3" aria-hidden="true" />
+            <span>Admin</span>
+          </Link>
         </nav>
 
         <div

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Cloud, Cpu, GitBranch, Layers, ShieldCheck, Sparkles } from 'lucide-react'
-import { SKILL_CATEGORIES } from '../../data/skills.js'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
 import { MOTION_EASE, MOTION_SPRING } from '../../lib/motionTokens.js'
 import { useVisualQuality } from '../../context/VisualQualityContext.jsx'
+import { usePortfolioData } from '../../context/PortfolioDataContext.jsx'
 import { useSound } from '../../context/SoundContext.jsx'
 
 const ICON_MAP = {
@@ -17,10 +17,11 @@ const ICON_MAP = {
 }
 
 export function SkillsSection() {
-  const [selectedId, setSelectedId] = useState(SKILL_CATEGORIES[0].id)
+  const { skills } = usePortfolioData()
+  const [selectedId, setSelectedId] = useState(skills[0]?.id || 'languages')
   const { prefersReducedMotion } = useVisualQuality()
   const { sfx } = useSound()
-  const activeSkill = SKILL_CATEGORIES.find((s) => s.id === selectedId) || SKILL_CATEGORIES[0]
+  const activeSkill = skills.find((s) => s.id === selectedId) || skills[0]
   const ActiveIcon = ICON_MAP[activeSkill.icon] || Layers
 
   return (
@@ -49,7 +50,7 @@ export function SkillsSection() {
             aria-label="Technical skill categories"
             className="flex flex-col gap-2 lg:col-span-5"
           >
-            {SKILL_CATEGORIES.map((skill, idx) => {
+            {skills.map((skill, idx) => {
               const isSelected = skill.id === selectedId
               const Icon = ICON_MAP[skill.icon] || Layers
               return (

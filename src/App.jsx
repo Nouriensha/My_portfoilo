@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { VisualQualityProvider, useVisualQuality } from './context/VisualQualityContext.jsx'
+import { PortfolioDataProvider } from './context/PortfolioDataContext.jsx'
 import { SoundProvider, useSound } from './context/SoundContext.jsx'
 import { LiquidGlassFilterDefs } from './components/glass/LiquidGlassFilterDefs.jsx'
 import { WebGLFallback } from './components/three/WebGLFallback.jsx'
@@ -23,6 +24,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const SceneCanvas = lazy(() => import('./components/three/SceneCanvas.jsx'))
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 
 function PortfolioShell() {
   const containerRef = useRef(null)
@@ -158,6 +160,14 @@ function PortfolioShell() {
             </Suspense>
           }
         />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<div className="min-h-[100svh]" />}>
+              <AdminPage />
+            </Suspense>
+          }
+        />
       </Routes>
 
       <Footer />
@@ -168,11 +178,13 @@ function PortfolioShell() {
 export default function App() {
   return (
     <VisualQualityProvider>
-      <SoundProvider>
-        <MotionConfig reducedMotion="user">
-          <PortfolioShell />
-        </MotionConfig>
-      </SoundProvider>
+      <PortfolioDataProvider>
+        <SoundProvider>
+          <MotionConfig reducedMotion="user">
+            <PortfolioShell />
+          </MotionConfig>
+        </SoundProvider>
+      </PortfolioDataProvider>
     </VisualQualityProvider>
   )
 }

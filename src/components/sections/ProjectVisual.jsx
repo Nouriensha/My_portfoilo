@@ -2,7 +2,25 @@
  * Crisp procedural architectural artwork for project showcase frames.
  * Replace with real AVIF/WebP screenshots whenever ready.
  */
-export function ProjectVisual({ motif, accentGradient, title }) {
+export function ProjectVisual({ motif, accentGradient, title, imageUrl }) {
+  if (imageUrl) {
+    return (
+      <div
+        className={`relative h-full w-full overflow-hidden rounded-[18px] border border-white/15 bg-gradient-to-br ${accentGradient} bg-[#080a12]`}
+      >
+        <img
+          src={imageUrl}
+          alt={title}
+          className="h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.1]"
+        />
+      </div>
+    )
+  }
+
   return (
     <div
       className={`relative h-full w-full overflow-hidden rounded-[18px] border border-white/15 bg-gradient-to-br ${accentGradient} bg-[#080a12]`}

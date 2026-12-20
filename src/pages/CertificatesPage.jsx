@@ -2,55 +2,11 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Award, RotateCw } from 'lucide-react'
 import FlipCard from '../components/effects/FlipCard.jsx'
+import { usePortfolioData } from '../context/PortfolioDataContext.jsx'
 import { useSound } from '../context/SoundContext.jsx'
 
-const CERTIFICATES = [
-  {
-    id: 'mern',
-    index: '01',
-    title: 'MERN Stack Development',
-    issuer: 'KGiSL Micro College',
-    date: 'Nov 2024',
-    type: 'Certification',
-    image: '/certs/cert-mern.svg',
-    highlights: [
-      'Full-stack MongoDB, Express.js, React, and Node.js architecture',
-      'REST API design, authentication & CRUD data workflows',
-      'Component-driven UI engineering and state management',
-    ],
-  },
-  {
-    id: 'deloitte',
-    index: '02',
-    title: 'Data Analytics Job Simulation',
-    issuer: 'Deloitte Australia (Forage)',
-    date: 'Virtual Simulation',
-    type: 'Industry Simulation',
-    image: '/certs/cert-deloitte.svg',
-    highlights: [
-      'Practical enterprise data analysis & forensic problem solving',
-      'Data cleaning, classification, and dashboard interpretation',
-      'Communicating structured findings to business stakeholders',
-    ],
-  },
-  {
-    id: 'cyber',
-    index: '03',
-    title: 'Cyber Hygiene & Offensive Security',
-    issuer: 'Hackup Technology / TANCCAO',
-    date: 'Workshop',
-    type: 'Security Training',
-    image: '/certs/cert-cyber.svg',
-    highlights: [
-      'Core cyber hygiene practices & secure application habits',
-      'Offensive security fundamentals and threat awareness',
-      'Identifying common web & system vulnerabilities',
-    ],
-  },
-  
-]
-
 export default function CertificatesPage() {
+  const { certificates } = usePortfolioData()
   const { sfx } = useSound()
 
   useEffect(() => {
@@ -87,7 +43,7 @@ export default function CertificatesPage() {
 
         {/* Interactive FlipCard Grid */}
         <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 xl:grid-cols-4">
-          {CERTIFICATES.map((cert) => (
+          {certificates.map((cert) => (
             <FlipCard
               key={cert.id}
               ariaLabel={`${cert.title} — ${cert.issuer}. Click or drag to flip`}

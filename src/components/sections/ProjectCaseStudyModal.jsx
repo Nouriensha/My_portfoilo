@@ -72,6 +72,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     motif={project.visualMotif}
                     accentGradient={project.accentGradient}
                     title={project.title}
+                    imageUrl={project.imageUrl}
                   />
                 </div>
 

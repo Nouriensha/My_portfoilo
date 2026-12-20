@@ -1,7 +1,7 @@
 import { Mail, MapPin } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../icons/BrandIcons.jsx'
-import { PROFILE } from '../../data/profile.js'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
+import { usePortfolioData } from '../../context/PortfolioDataContext.jsx'
 
 const SOCIAL_ICONS = {
   github: GithubIcon,
@@ -10,6 +10,7 @@ const SOCIAL_ICONS = {
 }
 
 export function ProfileCard() {
+  const { profile } = usePortfolioData()
   return (
     <GlassSurface
       tier="specular"
@@ -23,10 +24,10 @@ export function ProfileCard() {
         <div>
           <div className="flex items-center gap-4">
             <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-[#141418] shadow-[inset_0_1px_0_rgba(255,250,240,0.45),0_12px_30px_-14px_rgba(251,191,36,0.45)]">
-              {PROFILE.avatarUrl ? (
+              {profile.avatarUrl ? (
                 <img
-                  src={PROFILE.avatarUrl}
-                  alt={PROFILE.name}
+                  src={profile.avatarUrl}
+                  alt={profile.name}
                   className="h-full w-full scale-[1.06] object-cover object-center"
                 />
               ) : (
@@ -34,27 +35,27 @@ export function ProfileCard() {
                   aria-hidden="true"
                   className="font-display text-2xl font-semibold tracking-tight text-[#f8fafc]"
                 >
-                  {PROFILE.avatarInitials}
+                  {profile.avatarInitials}
                 </span>
               )}
             </div>
 
             <div className="min-w-0">
               <h3 className="font-display text-xl font-semibold tracking-tight text-[#faf8f5]">
-                {PROFILE.name}
+                {profile.name}
               </h3>
               <p className="mt-0.5 font-mono text-xs text-[#fbbf24]">
-                {PROFILE.roleTitle}
+                {profile.roleTitle}
               </p>
               <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[#d6d3ce]">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8b8680]" aria-hidden="true" />
-                <span>{PROFILE.location}</span>
+                <span>{profile.location}</span>
               </p>
             </div>
           </div>
 
           <div className="mt-6 space-y-3 text-sm leading-[1.68] text-[#d6d3ce]">
-            {PROFILE.bio.map((paragraph, idx) => (
+            {profile.bio.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
@@ -63,7 +64,7 @@ export function ProfileCard() {
             <span className="font-mono text-[11px] uppercase tracking-wider text-[#8b8680]">
               Languages:
             </span>
-            {PROFILE.languages.map((lang) => (
+            {profile.languages.map((lang) => (
               <span
                 key={lang}
                 className="rounded-md border border-white/12 bg-[#060608]/80 px-2 py-0.5 font-mono text-[11px] text-[#d6d3ce]"
@@ -80,7 +81,7 @@ export function ProfileCard() {
             <span>Open to SDE Roles</span>
           </span>
           <div className="flex items-center gap-2">
-            {PROFILE.socials.map((social) => {
+            {profile.socials.map((social) => {
               const Icon = SOCIAL_ICONS[social.icon] || Mail
               const isExternal = social.href.startsWith('http')
               return (

@@ -2,30 +2,32 @@ import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react'
 import { GithubIcon } from '../icons/BrandIcons.jsx'
-import { PROJECTS } from '../../data/projects.js'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
 import { GlassPillButton } from '../glass/GlassPillButton.jsx'
 import { ProjectVisual } from './ProjectVisual.jsx'
 import { MOTION_EASE, MOTION_SPRING } from '../../lib/motionTokens.js'
 import { useVisualQuality } from '../../context/VisualQualityContext.jsx'
+import { usePortfolioData } from '../../context/PortfolioDataContext.jsx'
 import { useSound } from '../../context/SoundContext.jsx'
 
 const ProjectCaseStudyModal = lazy(() => import('./ProjectCaseStudyModal.jsx'))
 
 export function ProjectsSection() {
+  const { projects } = usePortfolioData()
   const [activeIndex, setActiveIndex] = useState(0)
   const [modalProject, setModalProject] = useState(null)
   const { prefersReducedMotion } = useVisualQuality()
   const { sfx } = useSound()
 
-  const activeProject = PROJECTS[activeIndex]
+  const safeIndex = projects.length > 0 ? activeIndex % projects.length : 0
+  const activeProject = projects[safeIndex] || projects[0]
   const goPrev = () => {
     sfx.switch()
-    setActiveIndex((i) => (i - 1 + PROJECTS.length) % PROJECTS.length)
+    setActiveIndex((i) => (i - 1 + projects.length) % projects.length)
   }
   const goNext = () => {
     sfx.switch()
-    setActiveIndex((i) => (i + 1) % PROJECTS.length)
+    setActiveIndex((i) => (i + 1) % projects.length)
   }
 
   return (
@@ -53,8 +55,8 @@ export function ProjectsSection() {
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1 rounded-full border border-white/12 bg-[#0b0e14]/85 p-1 backdrop-blur-md">
-              {PROJECTS.map((proj, idx) => {
-                const isCurrent = idx === activeIndex
+              {projects.map((proj, idx) => {
+                const isCurrent = idx === safeIndex
                 return (
                   <button
                     key={proj.id}
@@ -127,6 +129,7 @@ export function ProjectsSection() {
                     motif={activeProject.visualMotif}
                     accentGradient="from-sky-500/20 via-slate-900/60 to-blue-600/20"
                     title={activeProject.title}
+                    imageUrl={activeProject.imageUrl}
                   />
                 </div>
 

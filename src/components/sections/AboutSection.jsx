@@ -1,22 +1,24 @@
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowUpRight, Award, GraduationCap } from 'lucide-react'
-import { PROFILE } from '../../data/profile.js'
 import { ProfileCard } from './ProfileCard.jsx'
 import InfiniteSpiral from '../effects/InfiniteSpiral.jsx'
+import { usePortfolioData } from '../../context/PortfolioDataContext.jsx'
 import { useSound } from '../../context/SoundContext.jsx'
-
-const CERT_SPIRAL_ITEMS = [
-  { id: 'mern-1', src: '/certs/cert-mern.svg', alt: 'MERN Stack Development — KGiSL Micro College (Nov 2024)' },
-  { id: 'deloitte-1', src: '/certs/cert-deloitte.svg', alt: 'Deloitte Australia – Data Analytics Job Simulation (Forage)' },
-  { id: 'cyber-1', src: '/certs/cert-cyber.svg', alt: 'Cyber Hygiene and Offensive Security Workshop — Hackup Technology / TANCCAO' },
-  { id: 'mern-2', src: '/certs/cert-mern.svg', alt: 'MERN Stack Development — KGiSL Micro College (Nov 2024)' },
-  { id: 'deloitte-2', src: '/certs/cert-deloitte.svg', alt: 'Deloitte Australia – Data Analytics Job Simulation (Forage)' },
-  { id: 'cyber-2', src: '/certs/cert-cyber.svg', alt: 'Cyber Hygiene and Offensive Security Workshop — Hackup Technology / TANCCAO' },
-]
 
 export function AboutSection() {
   const navigate = useNavigate()
+  const { profile, certificates } = usePortfolioData()
   const { sfx } = useSound()
+
+  const spiralItems = useMemo(() => {
+    const base = certificates.map((c) => ({
+      id: c.id,
+      src: c.image,
+      alt: `${c.title} — ${c.issuer}`,
+    }))
+    return base.length < 6 ? [...base, ...base.map((b, i) => ({ ...b, id: `${b.id}-dup-${i}` }))] : base
+  }, [certificates])
 
   const openCertificates = () => {
     sfx.click()
@@ -63,7 +65,7 @@ export function AboutSection() {
                 Professional Experience
               </h3>
               <ol className="divide-y divide-white/10">
-                {PROFILE.experience.map((role) => (
+                {profile.experience.map((role) => (
                   <li
                     key={`${role.company}-${role.period}`}
                     className="grid grid-cols-1 gap-1.5 py-4 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-4"
@@ -95,7 +97,7 @@ export function AboutSection() {
                   <span>Education</span>
                 </div>
                 <ul className="space-y-3">
-                  {PROFILE.education.map((edu) => (
+                  {profile.education.map((edu) => (
                     <li key={edu.degree} className="border-b border-white/8 pb-2.5 last:border-b-0 last:pb-0">
                       <p className="text-[13px] font-semibold text-[#faf8f5]">{edu.degree}</p>
                       <p className="mt-0.5 text-xs text-[#d6d3ce]">{edu.institution}</p>
@@ -134,7 +136,7 @@ export function AboutSection() {
                   className="relative h-[330px] w-full cursor-pointer overflow-hidden rounded-xl"
                 >
                   <InfiniteSpiral
-                    items={CERT_SPIRAL_ITEMS}
+                    items={spiralItems}
                     animationMode="all"
                     speed={0.45}
                     radius={135}
