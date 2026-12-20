@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Frontend
+node_modules/
+dist/
+
+# Backend
+backend/node_modules/
+backend/.env
+backend/.env.local
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# System
+.DS_Store
