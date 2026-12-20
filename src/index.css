@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "./styles/liquid-glass.css";
+
+@theme {
+  --color-void: #060608;
+  --color-charcoal: #0e0e11;
+  --color-elevated: #15151a;
+  --color-ink-primary: #faf8f5;
+  --color-ink-secondary: #d6d3ce;
+  --color-ink-muted: #8b8680;
+  --color-visor-amber: #fbbf24;
+  --color-visor-glow: #f59e0b;
+  --color-cta-bg: #faf8f5;
+  --color-cta-fg: #09090b;
+  --color-state-error: #fca5a5;
+  --color-state-success: #6ee7b7;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-void: #060608;
+    --bg-charcoal: #0e0e11;
+    --bg-elevated: #15151a;
+    --glass-scrim: rgba(16, 16, 20, 0.66);
+    --glass-cavity: rgba(7, 7, 10, 0.82);
+    --border-specular: rgba(255, 250, 240, 0.22);
+    --border-control: rgba(168, 162, 158, 0.52);
+    --focus-ring: #fbbf24;
+    --nav-offset: 72px;
+  }
+
+  html {
+    background-color: var(--bg-void);
+    color: #faf8f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: #faf8f5;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
