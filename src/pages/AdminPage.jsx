@@ -914,7 +914,7 @@ export default function AdminPage() {
                           visualMotif: 'workspace',
                           imageUrl: '',
                           liveUrl: '#contact',
-                          repoUrl: 'https://github.com',
+                          repoUrl: 'https://github.com/Nouriensha',
                           caseStudy: {
                             challenge: 'Problem statement.',
                             solution: 'Engineering solution.',

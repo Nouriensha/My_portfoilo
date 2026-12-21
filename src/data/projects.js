@@ -17,7 +17,7 @@ export const PROJECTS = [
     accentGradient: 'from-amber-400/20 via-stone-900/40 to-orange-500/20',
     visualMotif: 'workspace',
     liveUrl: '#contact',
-    repoUrl: 'https://github.com',
+    repoUrl: 'https://github.com/Nouriensha',
     caseStudy: {
       challenge:
         'Delivering a unified multi-role learning platform capable of separating student, instructor, and admin permissions while handling course enrollments, payments, and transactional notifications reliably.',
@@ -53,7 +53,7 @@ export const PROJECTS = [
     accentGradient: 'from-amber-500/20 via-stone-900/50 to-amber-300/15',
     visualMotif: 'telemetry',
     liveUrl: '#contact',
-    repoUrl: 'https://github.com',
+    repoUrl: 'https://github.com/Nouriensha',
     caseStudy: {
       challenge:
         'Maintaining feature velocity and reliability across frontend components, backend APIs, database queries, and deployment environments.',
@@ -89,7 +89,7 @@ export const PROJECTS = [
     accentGradient: 'from-stone-700/30 via-stone-900/60 to-amber-500/20',
     visualMotif: 'mesh',
     liveUrl: '#contact',
-    repoUrl: 'https://github.com',
+    repoUrl: 'https://github.com/Nouriensha',
     caseStudy: {
       challenge:
         'Improving web application responsiveness, resolving frontend/backend integration bugs, and delivering clean user workflows across remote projects.',

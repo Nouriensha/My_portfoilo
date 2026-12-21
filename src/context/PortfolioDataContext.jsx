@@ -104,10 +104,19 @@ export function PortfolioDataProvider({ children }) {
         setBackendOnline(true)
         const remote = await fetchPortfolioContent()
         if (!cancelled && remote?.initialized) {
+          const normalizedProjects = Array.isArray(remote.projects)
+            ? remote.projects.map((p) => ({
+                ...p,
+                repoUrl:
+                  !p.repoUrl || p.repoUrl === 'https://github.com' || p.repoUrl === 'https://github.com/'
+                    ? 'https://github.com/Nouriensha'
+                    : p.repoUrl,
+              }))
+            : remote.projects
           const next = {
             profile: remote.profile,
             skills: remote.skills,
-            projects: remote.projects,
+            projects: normalizedProjects,
             certificates: remote.certificates,
             resumeUrl: remote.resumeUrl || defaultResumePdf,
             resumeFileName: remote.resumeFileName || 'Nouriensha_Nasar_Resume.pdf',
