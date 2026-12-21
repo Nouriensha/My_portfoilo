@@ -15,6 +15,22 @@ const ALLOWED_TYPES = new Set([
   'application/pdf',
 ])
 
+const EXT_TO_MIME = {
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+}
+
+function inferMimeFromFilename(filename = '') {
+  const lower = String(filename).toLowerCase()
+  const dot = lower.lastIndexOf('.')
+  if (dot === -1) return null
+  return EXT_TO_MIME[lower.slice(dot)] || null
+}
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
@@ -41,6 +57,7 @@ router.post('/upload', requireAuth, upload.single('file'), (req, res) => {
       contentType: req.file.mimetype,
       metadata: {
         category,
+        contentType: req.file.mimetype,
         uploadedBy: req.admin.email,
         uploadedAt: new Date().toISOString(),
       },
@@ -86,8 +103,17 @@ router.get('/:id', async (req, res) => {
     }
 
     const fileDoc = files[0]
-    res.setHeader('Content-Type', fileDoc.contentType || 'application/octet-stream')
-    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+    const contentType =
+      fileDoc.metadata?.contentType ||
+      fileDoc.contentType ||
+      inferMimeFromFilename(fileDoc.filename) ||
+      'application/octet-stream'
+    const safeName = String(fileDoc.filename || id).replace(/["\r\n]/g, '_')
+    const disposition = req.query?.download === '1' ? 'attachment' : 'inline'
+
+    res.setHeader('Content-Type', contentType)
+    res.setHeader('Content-Disposition', `${disposition}; filename="${safeName}"`)
+    res.setHeader('Cache-Control', 'public, max-age=86400')
 
     const downloadStream = bucket.openDownloadStream(objectId)
     downloadStream.on('error', () => {
