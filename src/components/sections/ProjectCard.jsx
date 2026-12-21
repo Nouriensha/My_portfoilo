@@ -1,5 +1,4 @@
 import { ArrowUpRight, BookOpen } from 'lucide-react'
-import { GithubIcon } from '../icons/BrandIcons.jsx'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
 import { GlassPillButton } from '../glass/GlassPillButton.jsx'
 import { ProjectVisual } from './ProjectVisual.jsx'
@@ -91,15 +90,6 @@ export function ProjectCard({ project, featured = false, onOpenCaseStudy }) {
               >
                 Live Demo
               </GlassPillButton>
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} source code on GitHub`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(148,163,184,0.45)] bg-white/[0.04] text-[#e2e8f0] transition-colors hover:border-[#93c5fd] hover:text-[#f5f7fa]"
-              >
-                <GithubIcon className="h-4 w-4" aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>
@@ -175,15 +165,6 @@ export function ProjectCard({ project, featured = false, onOpenCaseStudy }) {
             Case Study
           </GlassPillButton>
           <div className="flex items-center gap-2">
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} source code on GitHub`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(148,163,184,0.42)] bg-white/[0.03] text-[#e2e8f0] transition-colors hover:border-[#93c5fd] hover:text-[#f5f7fa]"
-            >
-              <GithubIcon className="h-4 w-4" aria-hidden="true" />
-            </a>
             <a
               href={project.liveUrl}
               target="_blank"

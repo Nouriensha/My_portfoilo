@@ -1,7 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react'
-import { GithubIcon } from '../icons/BrandIcons.jsx'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
 import { GlassPillButton } from '../glass/GlassPillButton.jsx'
 import { ProjectVisual } from './ProjectVisual.jsx'
@@ -196,15 +195,6 @@ export function ProjectsSection() {
                     >
                       Live Demo
                     </GlassPillButton>
-                    <a
-                      href={activeProject.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${activeProject.title} source code on GitHub`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(148,163,184,0.45)] bg-white/[0.04] text-[#f8fafc] transition-colors hover:border-[#38bdf8] hover:text-[#38bdf8]"
-                    >
-                      <GithubIcon className="h-4 w-4" aria-hidden="true" />
-                    </a>
                   </div>
                 </div>
               </motion.article>

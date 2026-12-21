@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react'
-import { GithubIcon } from '../icons/BrandIcons.jsx'
 import { GlassSurface } from '../glass/GlassSurface.jsx'
 import { GlassPillButton } from '../glass/GlassPillButton.jsx'
 import { ProjectVisual } from './ProjectVisual.jsx'
@@ -148,15 +147,6 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     iconRight={<ArrowUpRight className="h-4 w-4" />}
                   >
                     Open Live Demo
-                  </GlassPillButton>
-                  <GlassPillButton
-                    variant="ghost"
-                    size="md"
-                    href={project.repoUrl}
-                    external
-                    iconLeft={<GithubIcon className="h-4 w-4" />}
-                  >
-                    View Source
                   </GlassPillButton>
                 </div>
               </div>
