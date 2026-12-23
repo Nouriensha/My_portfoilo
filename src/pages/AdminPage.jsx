@@ -1029,7 +1029,7 @@ export default function AdminPage() {
                       }
                       className="glass-input w-full rounded-xl px-3 py-2 text-sm"
                     />
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <input
                         aria-label="Tech stack"
                         value={proj.stack.join(', ')}
@@ -1052,7 +1052,7 @@ export default function AdminPage() {
                         className="glass-input min-h-[40px] rounded-xl px-3 font-mono text-xs"
                       />
                       <input
-                        aria-label="Live URL"
+                        aria-label="Live Demo URL"
                         value={proj.liveUrl}
                         onChange={(e) =>
                           updateProjects(
@@ -1060,17 +1060,6 @@ export default function AdminPage() {
                           )
                         }
                         placeholder="Live Demo URL"
-                        className="glass-input min-h-[40px] rounded-xl px-3 font-mono text-xs"
-                      />
-                      <input
-                        aria-label="Repo URL"
-                        value={proj.repoUrl}
-                        onChange={(e) =>
-                          updateProjects(
-                            projects.map((p, i) => (i === idx ? { ...p, repoUrl: e.target.value } : p))
-                          )
-                        }
-                        placeholder="GitHub Repo URL"
                         className="glass-input min-h-[40px] rounded-xl px-3 font-mono text-xs"
                       />
                     </div>
